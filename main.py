@@ -1,3 +1,4 @@
+import os
 import speech_recognition as sr # now we can access the speech recognition by typing sr rather than its full name
 import webbrowser # this will be used to open web browser when we will say so (it is an in-built module)
 import pyttsx3 # this will help for text to speech
@@ -11,7 +12,7 @@ import json# this is for the working of aiprocess function
 
 recognizer = sr.Recognizer() # We are making an object of the class Recognizer named as recognizer which will help JARVIS to recognize our voice
 engine = pyttsx3.init() #this will initialize pyttsx engine
-newsAPi = your api key #This is my api key from the newsapi website to get the latest news
+newsAPi = os.environ["NEWS_API_KEY"]
 
 def processComand(c):
     if "open google" in c.lower():# .lower function will convert our command to lowercase
@@ -51,7 +52,7 @@ def processComand(c):
 
 def aiprocess(command): #This function will handle any requests or questions by sending it to gemini
         # Your API key
-    API_KEY = your api key
+    API_KEY = os.environ["GEMINI_API_KEY"]
 
     # URL for the Gemini API
     url = f'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key={API_KEY}'

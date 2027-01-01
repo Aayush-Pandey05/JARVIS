@@ -1,8 +1,9 @@
+import os
 import requests
 import json
 
 # Your API key
-API_KEY = your api key
+API_KEY = os.environ["GEMINI_API_KEY"]
 
 # URL for the Gemini API
 url = f'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key={API_KEY}'
